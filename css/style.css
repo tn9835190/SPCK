@@ -1,0 +1,296 @@
+/* ==========================================================================
+   STYLE.CSS - Giao diện dùng chung cho trang Đăng ký (register.html)
+   và Đăng nhập (login.html) của ứng dụng NutriCook.
+   ========================================================================== */
+
+/* Reset mặc định và thiết lập font chữ chung */
+* {
+  box-sizing: border-box; /* Tính cả padding và border vào width/height */
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Căn giữa khung xác thực trên nền gradient xanh - vàng nhạt */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 50%, #fefce8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #1f2937;
+}
+
+/* Khung chính chia 2 cột: banner giới thiệu (trái) và form (phải) */
+.auth-wrapper {
+  width: 100%;
+  max-width: 960px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 20px 45px rgba(16, 185, 129, 0.12);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+}
+
+.register-wrapper {
+  max-width: 640px;
+  grid-template-columns: 1fr;
+}
+
+/* Cột trái: Banner giới thiệu tính năng ứng dụng */
+.auth-banner {
+  background: linear-gradient(160deg, #059669 0%, #10b981 65%, #34d399 100%);
+  color: #ffffff;
+  padding: 44px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.banner-content h1 {
+  font-size: 1.85rem;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+
+.banner-content p {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #ecfdf5;
+  margin-bottom: 24px;
+}
+
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.banner-footer {
+  font-size: 0.84rem;
+  color: #d1fae5;
+}
+
+/* Cột phải: Khung chứa form đăng nhập / đăng ký */
+.auth-form-box {
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-header {
+  margin-bottom: 26px;
+}
+
+.auth-header h2 {
+  font-size: 1.65rem;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.auth-header p {
+  font-size: 0.92rem;
+  color: #6b7280;
+}
+
+/* Nhóm ô nhập liệu và bố cục 2 cột cho form đăng ký */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.input-box {
+  position: relative;
+}
+
+.input-box input {
+  padding-right: 64px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #111827;
+  background: #f9fafb;
+  transition: all 0.2s ease;
+}
+
+/* Hiệu ứng viền sáng khi người dùng đang focus vào ô nhập */
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #10b981;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+/* Nút bật/tắt hiển thị mật khẩu nằm trong ô input */
+.toggle-pass {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.toggle-pass:hover {
+  color: #059669;
+}
+
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 20px;
+  font-size: 0.88rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  color: #4b5563;
+  cursor: pointer;
+  margin: 0;
+}
+
+.checkbox-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: #10b981;
+}
+
+.link-text {
+  color: #059669;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link-text:hover {
+  text-decoration: underline;
+}
+
+/* Nút gửi form chính */
+.btn-submit {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.25);
+}
+
+/* Khung thông báo trạng thái (mặc định ẩn, bật bằng class .error hoặc .success) */
+.message-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  display: none;
+}
+
+.message-box.error {
+  display: block;
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.message-box.success {
+  display: block;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.switch-page {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: #6b7280;
+}
+
+/* Responsive: chuyển về 1 cột trên màn hình <= 780px */
+@media (max-width: 780px) {
+  .auth-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-banner {
+    padding: 28px 24px;
+  }
+
+  .auth-form-box {
+    padding: 32px 24px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

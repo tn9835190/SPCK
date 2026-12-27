@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký - NutriCook</title>
+  <!-- Liên kết trang đăng ký với file CSS chung của hệ thống -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Khung bao ngoài để căn giữa và định dạng trang xác thực -->
+  <div class="auth-wrapper register-wrapper">
+    <div class="auth-form-box">
+      <!-- Tiêu đề và lời hướng dẫn ngắn của form đăng ký -->
+      <div class="auth-header">
+        <h2>Tạo tài khoản mới</h2>
+        <p>Điền thông tin bên dưới để bắt đầu sử dụng NutriCook</p>
+      </div>
+
+      <!-- Form gửi dữ liệu đăng ký; logic xử lý được viết trong JavaScript -->
+      <form id="registerForm">
+        <!-- Nhập họ và tên -->
+        <div class="form-group">
+          <label for="fullname">Họ và tên</label>
+          <input type="text" id="fullname" name="fullname" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh" required>
+        </div>
+
+        <!-- Nhập địa chỉ email dùng để tạo tài khoản -->
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" name="email" autocomplete="email" placeholder="nhapemail@example.com" required>
+        </div>
+
+        <!-- Chọn mục tiêu sức khỏe và mức calo mong muốn -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="goal">Mục tiêu chính</label>
+            <select id="goal">
+              <option value="maintain">Giữ cân & ăn lành mạnh</option>
+              <option value="lose">Giảm cân / kiểm soát calo</option>
+              <option value="gain">Tăng cân / tăng cơ</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dailyCalories">Mục tiêu calo / ngày</label>
+            <input type="number" id="dailyCalories" value="2000" min="1000" max="5000" step="50" required>
+          </div>
+        </div>
+
+        <!-- Nhập và xác nhận mật khẩu -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regPassword">Mật khẩu</label>
+            <div class="input-box">
+              <input type="password" id="regPassword" name="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" minlength="6" required>
+              <button type="button" class="toggle-pass" id="toggleRegPass" aria-controls="regPassword" aria-pressed="false">Hiện</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Nhập lại mật khẩu</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="Xác nhận mật khẩu" minlength="6" required>
+          </div>
+        </div>
+
+        <!-- Yêu cầu người dùng đồng ý điều khoản trước khi đăng ký -->
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="agreeTerms" required>
+            Tôi đồng ý với điều khoản sử dụng
+          </label>
+        </div>
+
+        <!-- Nút đăng ký và khu vực hiển thị thông báo kết quả -->
+        <button type="submit" class="btn-submit">Đăng ký tài khoản</button>
+        <div id="registerMessage" class="message-box" role="alert" aria-live="polite"></div>
+      </form>
+
+      <!-- Liên kết chuyển sang trang đăng nhập nếu đã có tài khoản -->
+      <div class="switch-page">
+        Đã có tài khoản? <a href="login.html" class="link-text">Đăng nhập ngay</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Xử lý tương tác, kiểm tra dữ liệu và lưu tài khoản trên trình duyệt -->
+  <script>
+    // Lấy các phần tử form cần sử dụng để thay đổi dữ liệu hoặc hiển thị trạng thái
+    const registerForm = document.getElementById('registerForm');
+    const registerMessage = document.getElementById('registerMessage');
+    const regPassword = document.getElementById('regPassword');
+    const toggleRegPass = document.getElementById('toggleRegPass');
+    const goalSelect = document.getElementById('goal');
+    const dailyCaloriesInput = document.getElementById('dailyCalories');
+
+    // Khi nhấn nút Hiện/Ẩn: đổi kiểu input và trạng thái nội dung của nút
+    toggleRegPass.addEventListener('click', () => {
+      const isHidden = regPassword.type === 'password';
+      regPassword.type = isHidden ? 'text' : 'password';
+      toggleRegPass.textContent = isHidden ? 'Ẩn' : 'Hiện';
+      toggleRegPass.setAttribute('aria-pressed', String(isHidden));
+    });
+
+    // Khi đổi mục tiêu: gợi ý một mức calo phù hợp với lựa chọn
+    goalSelect.addEventListener('change', () => {
+      if (goalSelect.value === 'lose') dailyCaloriesInput.value = 1600;
+      else if (goalSelect.value === 'gain') dailyCaloriesInput.value = 2500;
+      else dailyCaloriesInput.value = 2000;
+    });
+
+    // Khi gửi form: ngăn tải lại trang và bắt đầu kiểm tra dữ liệu
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Lấy dữ liệu và chuẩn hóa email trước khi lưu hoặc kiểm tra
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const goal = goalSelect.value;
+      const dailyCalories = Number(dailyCaloriesInput.value);
+      const password = regPassword.value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      // Kiểm tra mật khẩu có đủ độ dài tối thiểu hay không
+      if (password.length < 6) {
+        registerMessage.className = 'message-box error';
+        registerMessage.textContent = 'Mật khẩu phải có ít nhất 6 ký tự.';
+        return;
+      }
+
+      // Kiểm tra họ và tên không được để trống
+      if (!fullname) {
+        registerMessage.className = 'message-box error';
+        registerMessage.textContent = 'Vui lòng nhập họ và tên.';
+        document.getElementById('fullname').focus();
+        return;
+      }
+
+      // Kiểm tra mật khẩu nhập lại phải trùng với mật khẩu ban đầu
+      if (password !== confirmPassword) {
+        registerMessage.className = 'message-box error';
+        registerMessage.textContent = 'Mật khẩu nhập lại không khớp.';
+        return;
+      }
+
+      // Đọc danh sách tài khoản đã lưu; nếu dữ liệu lỗi thì bắt đầu bằng mảng rỗng
+      let users = [];
+      try {
+        const storedUsers = JSON.parse(localStorage.getItem('nutricook_users'));
+        if (Array.isArray(storedUsers)) users = storedUsers;
+      } catch (error) {
+        users = [];
+      }
+
+      // Kiểm tra email đã tồn tại trong danh sách hay chưa
+      const isExisted = users.some(u => typeof u.email === 'string' && u.email.trim().toLowerCase() === email);
+
+      if (isExisted) {
+        registerMessage.className = 'message-box error';
+        registerMessage.textContent = 'Email này đã được đăng ký. Hãy dùng email khác hoặc đăng nhập.';
+        return;
+      }
+
+      // Tạo object tài khoản mới từ dữ liệu người dùng đã nhập
+      const newUser = { fullname, email, goal, dailyCalories, password };
+      users.push(newUser);
+
+      // Lưu danh sách tài khoản và phiên đăng nhập hiện tại vào localStorage
+      try {
+        localStorage.setItem('nutricook_users', JSON.stringify(users));
+        localStorage.setItem('nutricook_current_user', JSON.stringify(newUser));
+      } catch (error) {
+        registerMessage.className = 'message-box error';
+        registerMessage.textContent = 'Trình duyệt không thể lưu tài khoản. Hãy kiểm tra quyền lưu trữ rồi thử lại.';
+        return;
+      }
+
+      // Thông báo đăng ký thành công và chuyển về trang đăng nhập sau 1.1 giây
+      registerMessage.className = 'message-box success';
+      registerMessage.textContent = 'Đăng ký thành công! Đang chuyển sang trang đăng nhập...';
+
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 1100);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriCook - Trang chủ</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">🍳</div>
+        <span>NutriCook</span>
+      </div>
+
+      <ul class="nav-list">
+        <li><a class="nav-link active" href="#searchSection">🔍 Tìm kiếm món</a></li>
+        <li><a class="nav-link" href="#workspaceSection">🥗 Công thức & Calo</a></li>
+        <li><a class="nav-link" href="#savedSection">📌 Thực đơn đã lưu</a></li>
+      </ul>
+
+      <div class="sidebar-card">
+        <strong>Mẹo tìm nhanh</strong>
+        Gõ tên món hoặc nguyên liệu tiếng Anh (vd: <em>chicken, pasta, oats</em>) để khớp API tốt nhất.
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <span class="user-pill" id="userInfo">Khách</span>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost btn-sm" id="btnRandomMeal">🎲 Món ngẫu nhiên</button>
+          <button class="btn btn-danger btn-sm" id="btnLogout">Đăng xuất</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="hero-search" id="searchSection">
+          <h1>Tìm công thức nấu ăn & kiểm soát calo</h1>
+          <p>Kết hợp TheMealDB (công thức) và Open Food Facts (dinh dưỡng) trong một màn hình.</p>
+          <div class="hero-bar">
+            <input id="mealInput" placeholder="Tìm tên món hay nguyên liệu (vd: chicken, pasta, beef)...">
+            <select id="categorySelect">
+              <option value="">Tất cả danh mục</option>
+              <option value="Chicken">Chicken</option>
+              <option value="Seafood">Seafood</option>
+              <option value="Vegetarian">Vegetarian</option>
+              <option value="Pasta">Pasta</option>
+              <option value="Dessert">Dessert</option>
+            </select>
+            <button class="btn btn-brand" id="btnSearchMeal">Tìm kiếm</button>
+          </div>
+        </section>
+
+        <section class="summary-grid">
+          <div class="stat-card">
+            <div class="stat-label">🎯 Mục tiêu / ngày</div>
+            <strong id="goalCalories">2000 kcal</strong>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">🔥 Đã thêm hôm nay</div>
+            <strong id="totalCalories">0 kcal</strong>
+            <div class="progress-wrap"><div class="progress-bar" id="calorieProgress"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">📌 Mục đã lưu</div>
+            <strong id="savedCount">0</strong>
+          </div>
+        </section>
+
+        <section class="workspace-grid" id="workspaceSection">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>🍽️ Gợi ý món ăn (TheMealDB)</h2>
+            </div>
+            <div class="status" id="mealStatus">Đang tải...</div>
+            <div class="meal-grid" id="mealResults"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>📊 Tra cứu calo (Open Food Facts)</h2>
+            </div>
+            <div class="search-row">
+              <input id="foodInput" placeholder="Thực phẩm (vd: oats, milk, banana)...">
+              <button class="btn btn-brand" id="btnSearchFood">Tra cứu</button>
+            </div>
+            <div class="status" id="foodStatus">Nhập thực phẩm để xem kcal/100g.</div>
+            <div class="list" id="foodResults"></div>
+          </div>
+        </section>
+
+        <section class="panel" id="savedSection">
+          <div class="panel-header">
+            <h2>📋 Thực đơn đã lưu</h2>
+            <button class="btn btn-danger btn-sm" id="btnClearSaved">Xóa tất cả</button>
+          </div>
+          <ul class="list" id="savedList"></ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="mealModal">
+    <div class="modal-box">
+      <div class="panel-header">
+        <h3 id="modalTitle"></h3>
+        <button class="btn btn-ghost btn-sm" id="btnCloseModal">Đóng</button>
+      </div>
+      <img id="modalImg" alt="">
+      <p id="modalInstructions"></p>
+    </div>
+  </div>
+
+</body>
+</html>
